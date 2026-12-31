@@ -199,6 +199,14 @@ openLinked();addEventListener('hashchange',openLinked);
   document.getElementById('library').hidden=!!q;
  }
  input.addEventListener('input',filter);
+ document.addEventListener('click',e=>{
+  if(input.value.trim() && e.target.closest('a.backtoc')){
+   e.preventDefault();
+   e.stopPropagation();
+   input.scrollIntoView({block:'center'});
+   input.focus({preventScroll:true});
+  }
+ },true);
  window.addEventListener('hashchange',()=>{input.value='';filter()});
  filter();
 })();
